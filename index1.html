@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artify - Art & Drawing</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #fffaf5;
+    color: #39313b;
+}
+
+header {
+    background: #e9d8f5;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #79539b;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493957;
+    margin: 10px;
+    font-weight: 600;
+}
+
+.hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 50px 8%;
+    flex-wrap: wrap;
+    background: #f8edff;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #79539b;
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+.hero img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid white;
+}
+
+.btn {
+    padding: 12px 25px;
+    background: #9465b6;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+h2 {
+    color: #79539b;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.art-card {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #ddd;
+    transition: 0.3s;
+}
+
+.art-card:hover {
+    transform: translateY(-8px);
+}
+
+.art-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.art-card h3 {
+    margin: 12px;
+    color: #79539b;
+}
+
+.upload {
+    background: #f8edff;
+    border-radius: 20px;
+    padding: 35px;
+}
+
+input {
+    padding: 12px;
+    margin: 15px;
+    border: 1px solid #b99bcf;
+    border-radius: 8px;
+    max-width: 100%;
+}
+
+#preview {
+    max-width: 220px;
+    margin: 15px auto;
+    display: block;
+    border-radius: 12px;
+}
+
+footer {
+    background: #79539b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎨 Artify</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#upload">Upload</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div>
+        <h1>Explore Your Creativity</h1>
+        <p>Art is not what you see, but what you make others see.</p>
+        <a href="#gallery" class="btn">Explore Art</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600"
+         alt="Art painting">
+</div>
+
+<section id="gallery">
+    <h2>Our Art Gallery 🖌️</h2>
+
+    <div class="gallery">
+
+        <div class="art-card">
+            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=500">
+            <h3>Creative Painting</h3>
+        </div>
+
+        <div class="art-card">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500">
+            <h3>Colourful Art</h3>
+        </div>
+
+        <div class="art-card">
+            <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=500">
+            <h3>Modern Art</h3>
+        </div>
+
+        <div class="art-card">
+            <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500">
+            <h3>Art & Craft</h3>
+        </div>
+
+    </div>
+</section>
+
+<section id="upload">
+    <div class="upload">
+        <h2>Upload Your Artwork ✨</h2>
+        <p>Share your creativity with the world!</p>
+
+        <input type="file" id="imageInput" accept="image/*">
+        <img id="preview" alt="Your artwork preview">
+
+        <p id="message"></p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Keep Creating! 💜</h2>
+    <p>Every artist was first an amateur.</p>
+    <br>
+    <a href="mailto:artist@example.com" class="btn">Contact Us</a>
+</section>
+
+<footer>
+    <p>© 2026 Artify | Made with ❤️ for Art Lovers</p>
+</footer>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+const message = document.getElementById("message");
+
+imageInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        message.innerText = "Your artwork is ready to preview! 🎨";
+    }
+});
+</script>
+
+</body>
+</html>
